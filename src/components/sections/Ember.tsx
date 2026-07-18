@@ -1,0 +1,59 @@
+import { Placeholder } from "@/components/Placeholder";
+
+/**
+ * 05 · Ember — golden hour. The fire-kitchen. Brass earns its keep here.
+ */
+export function Ember() {
+  return (
+    <section
+      id="ember"
+      data-tideline="64"
+      className="relative min-h-svh px-6 py-[14svh] md:px-16"
+      aria-label="Ember, the kitchen"
+    >
+      <p className="annot ink">05 · golden hour · tide 1.4 m ↓</p>
+
+      <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
+        <div className="col-span-12 md:col-span-5 md:-ml-16">
+          <Placeholder
+            label="photograph to come — snapper over the coals"
+            ratio="3/4"
+            tone="deep"
+          />
+        </div>
+
+        <div className="col-span-12 mt-12 md:col-span-5 md:col-start-8 md:mt-[8svh]">
+          <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
+            Ember
+          </h2>
+          <p className="ink mt-6 max-w-md text-lg font-light leading-relaxed">
+            Marlow Grey cooks what the day-boats land, over coals, at one long
+            table.
+          </p>
+
+          <ul className="mt-10 max-w-md">
+            {[
+              "Line-caught snapper, native pepperberry, burnt lemon.",
+              "Pipis in brown butter, bread warmed on the coals.",
+              "Grilled cos, anchovy, cultured cream.",
+            ].map((dish) => (
+              <li
+                key={dish}
+                className="ink border-t border-brass/35 py-4 font-light first:border-t-0 first:pt-0"
+              >
+                {dish}
+              </li>
+            ))}
+          </ul>
+
+          <p className="ink mt-8 max-w-md font-light italic">
+            You’ll smell dinner before you’re called to it.
+          </p>
+          <p className="annot ink mt-10">
+            one seating · 19:30 · the long table · A$140
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

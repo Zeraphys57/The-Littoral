@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+/*
+ * THE LITTORAL — design tokens
+ * Deep-water-led palette. --brass is the only accent.
+ */
+@theme {
+  --color-abyss: #0b2027;
+  --color-tide: #173f4c;
+  --color-shallow: #3e7c87;
+  --color-oyster: #e4ded0;
+  --color-foam: #eff1ec;
+  --color-brass: #b98a4b;
+  --color-rope: #9a8f73;
+
+  --tracking-wordmark: 0.32em;
+  --tracking-annot: 0.14em;
+}
+
+@theme inline {
+  --font-display: var(--font-cabinet), "Arial Narrow", sans-serif;
+  --font-body: var(--font-switzer), system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), "Courier New", monospace;
+  --font-serif: var(--font-gambetta), Georgia, serif;
+}
+
+:root {
+  /* Live day-light values — written by the light engine, read by scrims/grounds.
+     Defaults are the dawn stop. */
+  --day-sky: #c9b7b0;
+  --day-deep: #24323b;
+  --day-shallow: #6e7e7e;
+  --day-sun: #e9c7a0;
+
+  /* Ink for text sitting directly on the sky — flipped light/dark by the
+     light engine as the day turns. Dawn sky is pale, so ink starts dark. */
+  --annot-ink: color-mix(in srgb, var(--color-abyss) 78%, var(--day-sky));
+  --ink-strong: var(--color-abyss);
+
+  /* Tide-line vertical position — repositioned per section from M2 on. */
+  --tideline-y: 55svh;
+}
+
+/* Text scrims over the living field (§2.2) — tinted with the current day
+   light so they read as weather, not as UI chrome. */
+/* Each carries a plain fallback first — browsers without color-mix
+   (Safari < 16.2) keep a solid, AA-safe surface. */
+.scrim-sky {
+  background: rgba(201, 183, 176, 0.8);
+  background: color-mix(in srgb, var(--day-sky) 80%, transparent);
+}
+.scrim-deep {
+  background: rgba(36, 50, 59, 0.82);
+  background: color-mix(in srgb, var(--day-deep) 82%, transparent);
+}
+
+html {
+  background-color: var(--color-abyss);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rope) transparent;
+}
+
+body {
+  background-color: transparent;
+  color: var(--color-oyster);
+  font-family: var(--font-body);
+  font-feature-settings: "liga" 1, "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100svh;
+}
+
+::selection {
+  background-color: var(--color-brass);
+  color: var(--color-abyss);
+}
+
+/* Visible, styled keyboard focus — never removed */
+:focus-visible {
+  outline: 1px solid var(--color-brass);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Tabular figures wherever numbers appear in the logbook register */
+.annot,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chart annotation register: Space Mono, small, tracked, rope-coloured */
+.annot {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: var(--tracking-annot);
+  text-transform: uppercase;
+  color: var(--color-rope);
+}
+
+/* The hero wordmark scales to the shore it stands on: a smaller floor and
+   tighter tracking below md so twelve tracked glyphs never clip on a phone. */
+.wordmark-h1 {
+  font-size: clamp(1.75rem, 8.4vw, 3rem);
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+@media (min-width: 768px) {
+  .wordmark-h1 {
+    font-size: clamp(2.5rem, 6.5vw, 6.5rem);
+    letter-spacing: var(--tracking-wordmark);
+  }
+}
+
+/* Large display headings sit tight (§2.3); the wordmark tracks wide instead */
+h2.font-display,
+h3.font-display {
+  letter-spacing: -0.015em;
+}
+
+/* Day-adaptive ink — declared after .annot so it wins when combined */
+.ink {
+  color: #22343c;
+  color: var(--annot-ink);
+}
+.ink-strong {
+  color: var(--ink-strong);
+}
+
+/* Labels that ride the tide-line mask it like labels on a real chart —
+   a faint day-lit pane keeps them legible over whatever passes beneath. */
+.line-label {
+  background: rgba(201, 183, 176, 0.55);
+  background: color-mix(in srgb, var(--day-sky) 55%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  padding: 0.15rem 0.5rem;
+  margin: -0.15rem -0.5rem;
+  border-radius: 1px;
+}
+
+/* The chart sheet — near-solid paper tinted by the hour */
+.sheet {
+  background: #e6e4da;
+  background: color-mix(in srgb, var(--color-foam) 80%, var(--day-sky));
+}
+
+/* Reserve / newsletter controls — dark, quiet, obviously operable */
+.field-input {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(154, 143, 115, 0.35);
+  border: 1px solid color-mix(in srgb, var(--color-rope) 35%, transparent);
+  border-radius: 2px;
+  background-color: #0f2934;
+  background-color: color-mix(in srgb, var(--color-abyss) 65%, var(--color-tide));
+  color: var(--color-oyster);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  padding: 0.7rem 0.85rem;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+.field-input:hover {
+  border-color: color-mix(in srgb, var(--color-rope) 60%, transparent);
+}
+.field-input:focus {
+  outline: 1px solid var(--color-brass);
+  outline-offset: 2px;
+  border-color: var(--color-brass);
+}
+.field-input::placeholder {
+  color: color-mix(in srgb, var(--color-rope) 70%, transparent);
+}
+.field-input::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  opacity: 0.6;
+}
+select.field-input {
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-rope) 50%),
+    linear-gradient(135deg, var(--color-rope) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.2rem;
+}
+
+/* Masked line reveals (M4). Only the mask lives here — the hidden state is
+   applied by FxDriver, so no-JS and reduced-motion always read the full
+   text. The end padding gives descenders room inside the clip. */
+.rl {
+  display: block;
+  overflow: clip;
+  padding-block-end: 0.12em;
+  margin-block-end: -0.12em;
+}
+.rl-i {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* The rooms track: an editorial stack by default; FxDriver adds .is-stacked
+   on wide motion-allowed screens, folding the panels into one grid cell for
+   the pinned room-to-room reveal. */
+.rooms-track {
+  display: flex;
+  flex-direction: column;
+  gap: 11svh;
+}
+.rooms-track.is-stacked {
+  display: grid;
+  gap: 0;
+}
+.rooms-track.is-stacked > .room-panel {
+  grid-area: 1 / 1 / 2 / 2;
+}
+/* While pinned the whole section must sit inside one viewport */
+.rooms-pinned .rooms-wrap {
+  padding-block: 9svh;
+}
+.rooms-pinned .room-media figure {
+  max-height: 48svh;
+}
+
+/* the beacon ring on the chart's house mark — chart symbology, breathing */
+@keyframes chart-pulse {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.8;
+  }
+  70%,
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.chart-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.5;
+  animation: chart-pulse 3.4s cubic-bezier(0.25, 0.6, 0.4, 1) infinite;
+}
+
+/* hero scroll cue — a thin line that falls like the tide finding its mark */
+@keyframes cue-fall {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+.scroll-cue {
+  animation: cue-fall 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

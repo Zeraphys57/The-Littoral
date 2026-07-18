@@ -1,0 +1,202 @@
+"use client";
+
+import { useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+/**
+ * M4 — the section transitions and reveals, in one place like TideLineDriver.
+ * Every effect lives inside a gsap.matchMedia scope: under reduced motion
+ * (and under 768px for the pinned rooms) none of this runs, no element is
+ * ever hidden, and the plain M3 layout stands as the complete fallback.
+ *
+ * Creation order matters: the rooms pin is created before any trigger that
+ * sits below it in the document, so ScrollTrigger folds the pin distance
+ * into their start/end positions on refresh.
+ */
+export function FxDriver() {
+  useEffect(() => {
+    const mm = gsap.matchMedia();
+
+    // 04 · The Rooms — pinned sequence, one room at a time. Wide screens
+    // only: on mobile the editorial stack scrolls plainly (§7).
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (min-width: 768px)",
+      () => {
+        const section = document.getElementById("rooms");
+        const track = document.getElementById("rooms-track");
+        const panels = track
+          ? gsap.utils.toArray<HTMLElement>(".room-panel", track)
+          : [];
+        if (!section || !track || panels.length < 2) return;
+
+        section.classList.add("rooms-pinned");
+        track.classList.add("is-stacked");
+        // stacked panels overlap — only the visible room may take the click
+        gsap.set(panels.slice(1), { autoAlpha: 0, pointerEvents: "none" });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "+=" + panels.length * 85 + "%",
+            pin: true,
+            scrub: true,
+            anticipatePin: 1,
+          },
+        });
+
+        panels.forEach((panel, i) => {
+          if (i === panels.length - 1) return;
+          const at = i + 0.62;
+          tl.to(
+            panel,
+            { autoAlpha: 0, yPercent: -3, duration: 0.32, ease: "power1.in" },
+            at,
+          )
+            .set(panel, { pointerEvents: "none" }, at + 0.32)
+            .fromTo(
+              panels[i + 1],
+              { autoAlpha: 0, yPercent: 4 },
+              { autoAlpha: 1, yPercent: 0, duration: 0.42, ease: "power1.out" },
+              at + 0.2,
+            )
+            .set(panels[i + 1], { pointerEvents: "auto" }, at + 0.62);
+        });
+        // dwell on the villa before the pin releases
+        tl.to({}, { duration: 0.55 });
+
+        return () => {
+          section.classList.remove("rooms-pinned");
+          track.classList.remove("is-stacked");
+        };
+      },
+    );
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // 02 · Arrival — line-by-line masked reveal, timed to scroll
+      document
+        .querySelectorAll<HTMLElement>("[data-reveal-lines]")
+        .forEach((box) => {
+          const lines = box.querySelectorAll<HTMLElement>(".rl-i");
+          if (!lines.length) return;
+          gsap.fromTo(
+            lines,
+            { yPercent: 112 },
+            {
+              yPercent: 0,
+              duration: 0.6,
+              stagger: 0.3,
+              ease: "none",
+              scrollTrigger: {
+                trigger: box,
+                start: "top 82%",
+                end: "top 44%",
+                scrub: true,
+              },
+            },
+          );
+        });
+
+      // the one serif quote settles in once, a beat after its lines
+      document.querySelectorAll<HTMLElement>('[data-fx="quote"]').forEach((q) => {
+        gsap.from(q, {
+          autoAlpha: 0,
+          y: 26,
+          duration: 1.1,
+          ease: "power2.out",
+          scrollTrigger: { trigger: q, start: "top 78%", once: true },
+        });
+      });
+
+      // 03 · The Bay — isobaths draw on, shallow water first
+      const iso = gsap.utils.toArray<SVGPathElement>(".isobath");
+      if (iso.length) {
+        gsap.set(iso, { strokeDasharray: "1 1", strokeDashoffset: 1 });
+        gsap.to(iso, {
+          strokeDashoffset: 0,
+          duration: 1.4,
+          stagger: 0.22,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#bay .sheet",
+            start: "top 88%",
+            end: "top 28%",
+            scrub: true,
+          },
+        });
+      }
+
+      // parallax layers — anything carrying data-plx drifts ±n% of its own
+      // height while its section crosses the viewport
+      document.querySelectorAll<HTMLElement>("[data-plx]").forEach((el) => {
+        const v = parseFloat(el.dataset.plx ?? "0");
+        if (!v) return;
+        gsap.fromTo(
+          el,
+          { yPercent: v },
+          {
+            yPercent: -v,
+            ease: "none",
+            scrollTrigger: {
+              trigger: el.closest("section") ?? el,
+              start: "top bottom",
+              end: "bottom top",
+              scrub: true,
+            },
+          },
+        );
+      });
+
+      // 04 · The Rooms — the oyster ground wipes in from the top edge, so
+      // the pale field meets the dark water along a moving line. Range is
+      // set so text never sits on the unrevealed strip (§8, AA at all times).
+      const ground = document.querySelector<HTMLElement>(".rooms-ground");
+      if (ground) {
+        gsap.fromTo(
+          ground,
+          { clipPath: "inset(0% 0% 100% 0%)" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#rooms",
+              start: "top 98%",
+              end: "top 45%",
+              scrub: true,
+            },
+          },
+        );
+      }
+
+      // 06 · The Day — the timed list surfaces row by row, once
+      const rows = gsap.utils.toArray<HTMLElement>(".day-moment");
+      if (rows.length) {
+        gsap.from(rows, {
+          autoAlpha: 0,
+          y: 22,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: rows[0].closest("ol"),
+            start: "top 74%",
+            once: true,
+          },
+        });
+      }
+    });
+
+    // The pin spacer and the stacked rooms track change the document's
+    // height after everything above has measured — re-measure it all.
+    ScrollTrigger.refresh();
+
+    return () => mm.revert();
+  }, []);
+
+  return null;
+}
