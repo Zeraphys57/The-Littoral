@@ -17,9 +17,11 @@ export function Hero() {
       {HERO_FRAME_COUNT > 0 && <HeroFrames count={HERO_FRAME_COUNT} />}
 
       {/* chart annotation — section index · time of day · tide */}
-      <p className="annot absolute left-6 top-7 ink md:left-16">
-        01 · dawn · tide 0.3 m ↑
-      </p>
+      <div className="absolute right-6 top-[13svh] text-right md:right-16 md:top-24">
+        <p className="annot text-abyss/55">
+          dawn awakens · the tide stirs
+        </p>
+      </div>
 
       {/* wordmark standing on the horizon */}
       <header

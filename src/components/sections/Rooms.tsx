@@ -78,7 +78,7 @@ export function Rooms() {
     >
       <div className="rooms-ground absolute inset-0 bg-oyster" aria-hidden="true" />
       <div className="rooms-wrap relative px-6 py-[13svh] md:px-16">
-        <p className="annot text-abyss/55">04 · midday · tide 1.2 m ↑</p>
+        <p className="annot text-abyss/55">midday sanctuary · the sun at its peak</p>
 
         <div className="mt-5 grid grid-cols-12 gap-x-6">
           <h2 className="font-display col-span-12 text-4xl font-medium md:col-span-8 md:text-5xl">
@@ -121,9 +121,6 @@ export function Rooms() {
                       : "col-span-12 md:col-span-4 md:col-start-8 md:pb-10"
                   }
                 >
-                  <p className="annot text-abyss/50">
-                    {String(i + 1).padStart(2, "0")} / 04
-                  </p>
                   <h3 className="font-display mt-3 text-2xl font-medium md:text-3xl">
                     {room.name}
                   </h3>

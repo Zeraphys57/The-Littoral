@@ -10,7 +10,7 @@ export function Arrival() {
       className="relative min-h-svh px-6 pb-[14svh] pt-[26svh] md:px-16"
       aria-label="Arrival"
     >
-      <p className="annot ink">02 · morning · tide 0.4 m ↑</p>
+      <p className="annot ink">morning light · the coastal breeze</p>
 
       <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div

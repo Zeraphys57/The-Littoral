@@ -24,7 +24,7 @@ export function Reserve() {
       aria-label="Reserve"
     >
       <Stars />
-      <p className="annot ink">09 · night · tide 0.4 m ↓</p>
+      <p className="annot ink">under the stars · secure your stay</p>
 
       <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-14">
         <div className="col-span-12 md:col-span-5">

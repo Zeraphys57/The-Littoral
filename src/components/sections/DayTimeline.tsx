@@ -23,7 +23,7 @@ export function DayTimeline() {
       className="relative min-h-svh px-6 py-[15svh] md:px-16"
       aria-label="A day here"
     >
-      <p className="annot ink">06 · golden hour → dusk · tide falling</p>
+      <p className="annot ink">fading light · the day winds down</p>
 
       <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <h2 className="font-display ink-strong col-span-12 text-3xl font-medium md:col-span-3 md:text-4xl">

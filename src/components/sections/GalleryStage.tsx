@@ -270,10 +270,6 @@ export function GalleryStage() {
 
       <div className="mt-5 flex items-baseline justify-between gap-6">
         <p className="annot text-rope" aria-live="polite">
-          <span className="tabular text-oyster/80">
-            {String(index + 1).padStart(2, "0")} / {String(GALLERY_FRAMES.length).padStart(2, "0")}
-          </span>
-          <span className="mx-3">·</span>
           {frame.slot}
         </p>
         <div className="flex gap-3">

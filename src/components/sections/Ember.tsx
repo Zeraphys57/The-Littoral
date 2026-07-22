@@ -11,7 +11,7 @@ export function Ember() {
       className="relative min-h-svh px-6 py-[14svh] md:px-16"
       aria-label="Ember, the kitchen"
     >
-      <p className="annot ink">05 · golden hour · tide 1.4 m ↓</p>
+      <p className="annot ink">golden hour · the fire kindles</p>
 
       <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div className="col-span-12 md:col-span-5 md:-ml-16">
