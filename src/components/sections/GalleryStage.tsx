@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { GALLERY_FRAMES } from "./frames";
-import { paintFrame, paintDisplacement } from "@/lib/frame-paint";
+import { paintDisplacement } from "@/lib/frame-paint";
 import { prefersReducedMotion, isLowPowerDevice } from "@/lib/motion";
 
 /**
@@ -68,92 +68,116 @@ export function GalleryStage() {
 
   // decide path + build assets on the client only
   useEffect(() => {
+    let active = true;
+    let cleanupResize: (() => void) | null = null;
+
     const wantGL = !prefersReducedMotion() && !isLowPowerDevice();
+    const fallbackUrls = GALLERY_FRAMES.map((f) => `/images/gallery/${f.file}.jpg`);
+    
     if (!wantGL) {
-      setUrls(GALLERY_FRAMES.map((_, i) => paintFrame(i).toDataURL("image/jpeg", 0.9)));
+      setUrls(fallbackUrls);
       setMode("fade");
       return;
     }
     const canvas = canvasRef.current;
     const gl = canvas?.getContext("webgl", { antialias: false });
     if (!canvas || !gl) {
-      setUrls(GALLERY_FRAMES.map((_, i) => paintFrame(i).toDataURL("image/jpeg", 0.9)));
+      setUrls(fallbackUrls);
       setMode("fade");
       return;
     }
 
-    const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      return s;
-    };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
-    gl.linkProgram(prog);
-    gl.useProgram(prog);
+    Promise.all(GALLERY_FRAMES.map((f) => {
+      return new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = `/images/gallery/${f.file}.jpg`;
+      });
+    })).then((images) => {
+      if (!active) return;
 
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(
-      gl.ARRAY_BUFFER,
-      new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
-      gl.STATIC_DRAW,
-    );
-    const loc = gl.getAttribLocation(prog, "aPos");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const compile = (type: number, src: string) => {
+        const s = gl.createShader(type)!;
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        return s;
+      };
+      const prog = gl.createProgram()!;
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
 
-    const makeTexture = (source: TexImageSource) => {
-      const t = gl.createTexture()!;
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-      return t;
-    };
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]),
+        gl.STATIC_DRAW,
+      );
+      const loc = gl.getAttribLocation(prog, "aPos");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const textures = GALLERY_FRAMES.map((_, i) => makeTexture(paintFrame(i)));
-    const disp = makeTexture(paintDisplacement());
+      const makeTexture = (source: TexImageSource) => {
+        const t = gl.createTexture()!;
+        gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+        return t;
+      };
 
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, disp);
-    gl.uniform1i(gl.getUniformLocation(prog, "uDisp"), 2);
-    gl.uniform1i(gl.getUniformLocation(prog, "uA"), 0);
-    gl.uniform1i(gl.getUniformLocation(prog, "uB"), 1);
-    const uP = gl.getUniformLocation(prog, "uP")!;
+      const textures = images.map((img) => makeTexture(img));
+      const disp = makeTexture(paintDisplacement());
 
-    const bind = (a: number, b: number) => {
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, textures[a]);
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, textures[b]);
-    };
-    const draw = () => {
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
+      gl.activeTexture(gl.TEXTURE2);
+      gl.bindTexture(gl.TEXTURE_2D, disp);
+      gl.uniform1i(gl.getUniformLocation(prog, "uDisp"), 2);
+      gl.uniform1i(gl.getUniformLocation(prog, "uA"), 0);
+      gl.uniform1i(gl.getUniformLocation(prog, "uB"), 1);
+      const uP = gl.getUniformLocation(prog, "uP")!;
 
-    const resize = () => {
-      const w = canvas.clientWidth;
-      const h = canvas.clientHeight;
-      const dpr = Math.min(1.75, window.devicePixelRatio || 1);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      draw();
-    };
+      const bind = (a: number, b: number) => {
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, textures[a]);
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, textures[b]);
+      };
+      const draw = () => {
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
 
-    glRef.current = { gl, uP, textures, bind, draw };
-    gl.uniform1f(uP, 0);
-    bind(0, 1);
-    resize();
-    setMode("gl");
+      const resize = () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        const dpr = Math.min(1.75, window.devicePixelRatio || 1);
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        draw();
+      };
 
-    window.addEventListener("resize", resize);
+      glRef.current = { gl, uP, textures, bind, draw };
+      gl.uniform1f(uP, 0);
+      bind(0, 1);
+      resize();
+      setMode("gl");
+
+      window.addEventListener("resize", resize);
+      cleanupResize = () => window.removeEventListener("resize", resize);
+    }).catch(() => {
+      if (!active) return;
+      setUrls(fallbackUrls);
+      setMode("fade");
+    });
+
     return () => {
-      window.removeEventListener("resize", resize);
+      active = false;
+      if (cleanupResize) cleanupResize();
       glRef.current = null;
     };
   }, []);
@@ -250,7 +274,7 @@ export function GalleryStage() {
             {String(index + 1).padStart(2, "0")} / {String(GALLERY_FRAMES.length).padStart(2, "0")}
           </span>
           <span className="mx-3">·</span>
-          photograph to come — {frame.slot}
+          {frame.slot}
         </p>
         <div className="flex gap-3">
           <button

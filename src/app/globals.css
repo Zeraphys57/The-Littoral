@@ -138,6 +138,30 @@ h3.font-display {
   border-radius: 1px;
 }
 
+/* Primary nav — a chart-label strip that rises after the hero. Same day-lit
+   veil as the tide-line labels, so it reads as weather, not chrome. The
+   reveal is transform/opacity only; the reduced-motion rule below drops the
+   transition so it simply appears. */
+.nav-bar {
+  background: rgba(201, 183, 176, 0.4);
+  background: color-mix(in srgb, var(--day-sky) 55%, transparent);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+  border-bottom: 1px solid rgba(154, 143, 115, 0.2);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-rope) 22%, transparent);
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition:
+    opacity 0.55s ease,
+    transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nav-bar[data-shown="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 /* The chart sheet — near-solid paper tinted by the hour */
 .sheet {
   background: #e6e4da;
@@ -218,8 +242,10 @@ select.field-input {
 .rooms-pinned .rooms-wrap {
   padding-block: 9svh;
 }
-.rooms-pinned .room-media figure {
+.rooms-pinned .room-media figure,
+.rooms-pinned .room-media img {
   max-height: 48svh;
+  object-fit: cover;
 }
 
 /* the beacon ring on the chart's house mark — chart symbology, breathing */

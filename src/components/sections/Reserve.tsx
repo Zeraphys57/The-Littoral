@@ -24,7 +24,7 @@ export function Reserve() {
       aria-label="Reserve"
     >
       <Stars />
-      <p className="annot ink">08 · night · tide 0.4 m ↓</p>
+      <p className="annot ink">09 · night · tide 0.4 m ↓</p>
 
       <div className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-14">
         <div className="col-span-12 md:col-span-5">
@@ -49,7 +49,6 @@ export function Reserve() {
             </p>
             <p className="tabular">+61 2 4200 1212</p>
             <p>1 Headland Track, Ondine Bay</p>
-            <p className="tabular">34°28′ S · 150°54′ E</p>
           </div>
         </div>
 

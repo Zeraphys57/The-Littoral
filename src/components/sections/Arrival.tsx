@@ -45,6 +45,10 @@ export function Arrival() {
               </span>
             </span>
           </p>
+          <p className="ink mt-7 max-w-md text-base font-light leading-relaxed">
+            A small coastal hotel — twelve rooms, one fire-kitchen, and a mile
+            of sand at the door.
+          </p>
         </div>
 
         <figure

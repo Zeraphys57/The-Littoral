@@ -21,13 +21,6 @@ export function Hero() {
         01 · dawn · tide 0.3 m ↑
       </p>
 
-      {/* corner logbook block — needs sea room; below sm the section
-          annotation carries the opening reading alone */}
-      <div className="annot ink absolute right-6 top-7 hidden text-right sm:block md:right-16">
-        <p className="tabular">34°28′ S · 150°54′ E</p>
-        <p className="tabular mt-1.5">first light 05:48 · ◐</p>
-      </div>
-
       {/* wordmark standing on the horizon */}
       <header
         className="absolute inset-x-6 md:inset-x-16"

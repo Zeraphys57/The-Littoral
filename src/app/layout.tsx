@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Nav } from "@/components/Nav";
 import { CanvasRoot } from "@/components/canvas/CanvasRoot";
 import { DayField } from "@/components/DayField";
 import { TideLine } from "@/components/TideLine";
@@ -144,6 +145,7 @@ export default function RootLayout({
         <DayField />
         <CanvasRoot />
         <SmoothScroll>{children}</SmoothScroll>
+        <Nav />
         <TideLine />
         <TideLineDriver />
         <FxDriver />

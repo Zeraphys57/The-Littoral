@@ -26,7 +26,3 @@ export function tideAt(progress: number): TideReading {
     label: `TIDE ${height.toFixed(1)} M ${rising ? "↑" : "↓"}`,
   };
 }
-
-/** Fixed for the visit — a moon phase doesn't change over one day. */
-export const MOON_GLYPH = "◐"; // ◐ first quarter
-export const COORDINATES = "34°28′ S · 150°54′ E";

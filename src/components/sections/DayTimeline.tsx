@@ -7,10 +7,10 @@
 const MOMENTS: { time: string; line: string }[] = [
   { time: "06:12", line: "The line-up, with someone who knows the break." },
   { time: "low tide", line: "Walk out to the pools while they’re bare." },
-  { time: "14:30", line: "Around the cape under sail, home on the southerly." },
+  { time: "14:30", line: "Around the cape under sail, home on the afternoon breeze." },
   {
     time: "after dark",
-    line: "A sauna on the sand, then a cold swim you’ll remember.",
+    line: "The pool to yourself, and a swim under the stars.",
   },
   { time: "21:30", line: "The cellar: twelve seats, six wines, no list." },
 ];

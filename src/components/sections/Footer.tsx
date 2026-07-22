@@ -84,9 +84,7 @@ export function Footer() {
         <p className="font-display text-xl font-bold tracking-wordmark text-oyster">
           THE&nbsp;LITTORAL
         </p>
-        <p className="annot tabular text-rope">
-          Ondine Bay · 34°28′ S · 150°54′ E · tide 0.2 m ↓ · ◐
-        </p>
+        <p className="annot tabular text-rope">Ondine Bay, NSW</p>
         <p className="annot text-rope/70">
           built low, 2019 · © {new Date().getFullYear()} the littoral
         </p>

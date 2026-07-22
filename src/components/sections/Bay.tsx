@@ -33,9 +33,20 @@ export function Bay() {
               warm as a bath by mid-afternoon, gone again by dark.
             </p>
           </div>
-          <div className="annot ink mt-12">
-            <p>48 min from the airfield</p>
-            <p className="mt-1.5">gravel road, the last 6 km</p>
+          <div className="ink mt-12 max-w-md">
+            <p className="annot mb-3">getting here</p>
+            <ul className="space-y-2.5 text-sm font-light leading-relaxed">
+              <li>Two hours south of Sydney, the last half of it along the coast.</li>
+              <li>
+                Forty minutes from the regional airfield — send us the flight
+                and a car will be waiting.
+              </li>
+              <li>Leave it off the headland track; nothing here is a drive away.</li>
+              <li>
+                One bar on the deck, none on the beach — which suits most people
+                by the second day.
+              </li>
+            </ul>
           </div>
         </div>
 
@@ -45,6 +56,31 @@ export function Bay() {
         >
           <BayChart />
         </div>
+      </div>
+
+      <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-6">
+        <figure className="col-span-12 md:col-span-6">
+          <img
+            src="/images/bay/headland.jpg"
+            alt="The headland seen from the water at first light"
+            className="w-full object-cover"
+            style={{ aspectRatio: "4/3", borderRadius: 2 }}
+          />
+          <figcaption className="annot ink mt-3">
+            the headland, from the water
+          </figcaption>
+        </figure>
+        <figure className="col-span-12 md:col-span-6">
+          <img
+            src="/images/bay/pools.jpg"
+            alt="Bare rock pools on wet stone at low tide"
+            className="w-full object-cover"
+            style={{ aspectRatio: "4/3", borderRadius: 2 }}
+          />
+          <figcaption className="annot ink mt-3">
+            the rock pools, bare at low water
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { Placeholder } from "@/components/Placeholder";
+
 
 /**
  * 04 · The Rooms — midday, on a solid oyster ground for the brightest light.
@@ -14,47 +14,57 @@ type Room = {
   line: string;
   size: number;
   price: string;
+  spec: string;
   detail: string;
   slot: string;
   ratio: string;
+  image: string;
 };
 
 const ROOMS: Room[] = [
   {
     name: "The Dune Room",
-    line: "Ground floor, a garden gate straight onto the sand, an outdoor shower behind the bank of coastal heath.",
+    line: "Ground floor, a gate straight onto the sand, an outdoor shower in a garden of agave and lavender.",
     size: 42,
     price: "420",
+    spec: "one queen · ceiling fan · a deep bath",
     detail: "sleeps two · dog basket by the door",
-    slot: "photograph to come — the garden gate, open, morning",
+    slot: "the garden gate, open, morning",
     ratio: "4/3",
+    image: "/images/rooms/dune.jpg",
   },
   {
     name: "Horizon Suite",
-    line: "Top floor, the whole sea through the glass, a bath set at the window so you can watch the weather come in.",
+    line: "Top floor, the whole bright bay through the glass, a bath set at the window with the sea beneath it.",
     size: 68,
     price: "680",
+    spec: "one king · marble bathroom · brass fittings",
     detail: "sleeps two · top floor · the bath",
-    slot: "photograph to come — the bath at the glass, weather out",
+    slot: "the bath at the glass, the bay below",
     ratio: "3/4",
+    image: "/images/rooms/horizon.jpg",
   },
   {
     name: "The Boathouse",
     line: "A room standing alone on the sand, its own deck, the water under the boards at the top of the tide.",
     size: 55,
     price: "940",
+    spec: "one king · a wood-burner · a rowboat at the jetty",
     detail: "sleeps two · standalone · reached by the beach",
-    slot: "photograph to come — the boathouse at dusk, lamp on",
+    slot: "the boathouse at dusk, lamp on",
     ratio: "4/3",
+    image: "/images/rooms/boathouse.jpg",
   },
   {
     name: "Headland Villa",
-    line: "Two bedrooms and a plunge pool on the point itself — the reason the house was built where it is.",
+    line: "Two bedrooms and a pool on the point itself — the reason the house was built where it is.",
     size: 130,
     price: "1,600",
+    spec: "two kings · a full kitchen · the pool on the cliff",
     detail: "sleeps four · two bathrooms · the point",
-    slot: "photograph to come — the plunge pool, the long view south",
+    slot: "the pool, the long view out to sea",
     ratio: "16/10",
+    image: "/images/rooms/villa.jpg",
   },
 ];
 
@@ -97,10 +107,11 @@ export function Rooms() {
                         : "col-span-12 md:col-span-6 md:col-start-1")
                   }
                 >
-                  <Placeholder
-                    label={room.slot}
-                    ratio={room.ratio}
-                    tone="tide"
+                  <img
+                    src={room.image}
+                    alt={room.name}
+                    className="w-full object-cover"
+                    style={{ aspectRatio: room.ratio }}
                   />
                 </div>
                 <div
@@ -123,6 +134,7 @@ export function Rooms() {
                     {room.size}&nbsp;m<sup>2</sup> · from A${room.price} a
                     night
                   </p>
+                  <p className="annot mt-1.5 text-abyss/70">{room.spec}</p>
                   <p className="annot mt-1.5 text-abyss/50">{room.detail}</p>
                   <a
                     href="#reserve"

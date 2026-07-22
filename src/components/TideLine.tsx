@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { onScrollUpdate } from "@/lib/scroll";
 import { sampleDay } from "@/lib/day-lut";
-import { tideAt, MOON_GLYPH, COORDINATES } from "@/lib/tide";
+import { tideAt } from "@/lib/tide";
 
 /**
  * THE SIGNATURE (§2.6): the persistent hydrographic tide-line.
@@ -65,9 +65,6 @@ export function TideLine() {
           <span className="line-label flex gap-5">
             <span ref={timeRef} className="tabular">05:48 · DAWN</span>
             <span ref={tideRef} className="tabular hidden sm:inline">TIDE 0.3 M ↑</span>
-          </span>
-          <span className="line-label tabular hidden md:inline">
-            {COORDINATES} · {MOON_GLYPH}
           </span>
         </div>
       </div>

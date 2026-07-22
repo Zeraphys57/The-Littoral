@@ -142,9 +142,6 @@ export function BayChart() {
           <text x="36" y="484" style={{ fontSize: 10 }} fillOpacity="0.65">
             soundings in metres · datum LAT
           </text>
-          <text x="36" y="500" style={{ fontSize: 10 }} fillOpacity="0.65">
-            34°28′ S · 150°54′ E
-          </text>
         </g>
       </svg>
     </div>

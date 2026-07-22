@@ -1,4 +1,4 @@
-import { Placeholder } from "@/components/Placeholder";
+
 
 /**
  * 05 · Ember — golden hour. The fire-kitchen. Brass earns its keep here.
@@ -15,10 +15,11 @@ export function Ember() {
 
       <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div className="col-span-12 md:col-span-5 md:-ml-16">
-          <Placeholder
-            label="photograph to come — snapper over the coals"
-            ratio="3/4"
-            tone="deep"
+          <img
+            src="/images/ember/coals.jpg"
+            alt="Snapper over the coals"
+            className="w-full object-cover"
+            style={{ aspectRatio: "3/4" }}
           />
         </div>
 
@@ -52,8 +53,28 @@ export function Ember() {
           <p className="annot ink mt-10">
             one seating · 19:30 · the long table · A$140
           </p>
+
+          <p className="ink mt-8 max-w-md font-light leading-relaxed">
+            Mornings are simpler — bread at your door, eggs if you want them,
+            coffee ground when you are.
+          </p>
+          <p className="annot ink mt-3">
+            breakfast 7–10 · brought to the room · on the house
+          </p>
         </div>
       </div>
+
+      <figure className="mt-16">
+        <img
+          src="/images/ember/table.jpg"
+          alt="One long table set outside at golden hour"
+          className="w-full object-cover"
+          style={{ aspectRatio: "16/9", maxHeight: "52svh", borderRadius: 2 }}
+        />
+        <figcaption className="annot ink mt-3">
+          one long table · outside when the weather holds
+        </figcaption>
+      </figure>
     </section>
   );
 }

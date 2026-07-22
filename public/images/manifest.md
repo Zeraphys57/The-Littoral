@@ -8,14 +8,14 @@ source/licence here, and it appears with no code changes.
 | Slot | Path | Intended subject | Current source | Licence |
 |---|---|---|---|---|
 | Hero (fallback frames) | `/frames/hero/0001.webp …` | Slow drone pass over the bay at dawn, water only | — (shader renders instead) | — |
-| Bay — headland | `/images/bay/headland.jpg` | The headland from the water, 6 am, no people | placeholder block | — |
-| Bay — tide pools | `/images/bay/pools.jpg` | Bare rock pools at low tide, wet stone | placeholder block | — |
-| Room — Dune Room | `/images/rooms/dune.jpg` | Ground-floor room, garden gate open onto sand | placeholder block | — |
-| Room — Horizon Suite | `/images/rooms/horizon.jpg` | Bath at floor-to-ceiling glass, weather over the sea | placeholder block | — |
-| Room — Boathouse | `/images/rooms/boathouse.jpg` | Standalone timber boathouse on the sand, dusk | placeholder block | — |
-| Room — Headland Villa | `/images/rooms/villa.jpg` | Plunge pool on the cape edge, long view | placeholder block | — |
-| Ember — coals | `/images/ember/coals.jpg` | Coals close up, fish over fire, no faces | placeholder block | — |
-| Ember — table | `/images/ember/table.jpg` | One long table set outside, golden hour | placeholder block | — |
+| Bay — headland | `/images/bay/headland.jpg` | The headland from the water, 6 am, no people | AI-generated placeholder | AI-generated |
+| Bay — tide pools | `/images/bay/pools.jpg` | Bare rock pools at low tide, wet stone | AI-generated placeholder | AI-generated |
+| Room — Dune Room | `/images/rooms/dune.jpg` | Ground-floor room, garden gate open onto sand | AI-generated placeholder | AI-generated |
+| Room — Horizon Suite | `/images/rooms/horizon.jpg` | Bath at floor-to-ceiling glass, weather over the sea | AI-generated placeholder | AI-generated |
+| Room — Boathouse | `/images/rooms/boathouse.jpg` | Standalone timber boathouse on the sand, dusk | AI-generated placeholder | AI-generated |
+| Room — Headland Villa | `/images/rooms/villa.jpg` | Plunge pool on the cape edge, long view | AI-generated placeholder | AI-generated |
+| Ember — coals | `/images/ember/coals.jpg` | Coals close up, fish over fire, no faces | AI-generated placeholder | AI-generated |
+| Ember — table | `/images/ember/table.jpg` | One long table set outside, golden hour | AI-generated placeholder | AI-generated |
 | Gallery 1–6 | `/images/gallery/01.jpg … 06.jpg` | Wet sand · window bath · surf line-up · sauna smoke · cellar · night pool | generated placeholder textures | project-generated |
 | OG image | `/og.png` | Wordmark over horizon rule on abyss | project-generated | project-generated |
 
