@@ -5,7 +5,8 @@ import gsap from "gsap";
 import { prefersReducedMotion, isLowPowerDevice } from "@/lib/motion";
 
 export function CustomCursor() {
-  const cursorRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion() || isLowPowerDevice() || typeof window === "undefined") return;
@@ -13,25 +14,42 @@ export function CustomCursor() {
     // Ignore on touch devices
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const cursor = cursorRef.current;
-    if (!cursor) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return;
 
     // Center origin
-    gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+    gsap.set(dot, { xPercent: -50, yPercent: -50 });
+    gsap.set(ring, { xPercent: -50, yPercent: -50 });
 
-    const xSet = gsap.quickSetter(cursor, "x", "px");
-    const ySet = gsap.quickSetter(cursor, "y", "px");
+    const xSetDot = gsap.quickSetter(dot, "x", "px");
+    const ySetDot = gsap.quickSetter(dot, "y", "px");
+    const xSetRing = gsap.quickSetter(ring, "x", "px");
+    const ySetRing = gsap.quickSetter(ring, "y", "px");
 
+    let mouse = { x: -100, y: -100 };
+    let ringPos = { x: -100, y: -100 };
     let isHovering = false;
     let isActive = false;
 
+    const ticker = () => {
+      // Lerp the ring for a smooth trailing effect
+      ringPos.x += (mouse.x - ringPos.x) * 0.15;
+      ringPos.y += (mouse.y - ringPos.y) * 0.15;
+      xSetRing(ringPos.x);
+      ySetRing(ringPos.y);
+    };
+    gsap.ticker.add(ticker);
+
     const onMouseMove = (e: MouseEvent) => {
       if (!isActive) {
-        gsap.to(cursor, { opacity: 1, duration: 0.3 });
+        gsap.to([dot, ring], { opacity: 1, duration: 0.3 });
         isActive = true;
       }
-      xSet(e.clientX);
-      ySet(e.clientY);
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      xSetDot(mouse.x);
+      ySetDot(mouse.y);
     };
 
     const onMouseOver = (e: MouseEvent) => {
@@ -49,15 +67,23 @@ export function CustomCursor() {
 
       if (shouldHover && !isHovering) {
         isHovering = true;
-        gsap.to(cursor, {
-          scale: 3,
+        gsap.to(dot, { scale: 0, opacity: 0, duration: 0.3, ease: "power2.out" });
+        gsap.to(ring, {
+          scale: 3.5,
+          backgroundColor: "rgba(235, 230, 222, 1)",
+          borderColor: "transparent",
+          mixBlendMode: "difference",
           duration: 0.3,
           ease: "power2.out",
         });
       } else if (!shouldHover && isHovering) {
         isHovering = false;
-        gsap.to(cursor, {
+        gsap.to(dot, { scale: 1, opacity: 1, duration: 0.3, ease: "power2.out" });
+        gsap.to(ring, {
           scale: 1,
+          backgroundColor: "transparent",
+          borderColor: "rgba(235, 230, 222, 0.5)",
+          mixBlendMode: "normal",
           duration: 0.3,
           ease: "power2.out",
         });
@@ -65,15 +91,15 @@ export function CustomCursor() {
     };
 
     const onMouseDown = () => {
-      gsap.to(cursor, { scale: 0.8, duration: 0.1 });
+      gsap.to(ring, { scale: isHovering ? 3 : 0.8, duration: 0.1 });
     };
     
     const onMouseUp = () => {
-      gsap.to(cursor, { scale: isHovering ? 3 : 1, duration: 0.3, ease: "power2.out" });
+      gsap.to(ring, { scale: isHovering ? 3.5 : 1, duration: 0.3, ease: "power2.out" });
     };
     
     const onMouseLeave = () => {
-      gsap.to(cursor, { opacity: 0, duration: 0.3 });
+      gsap.to([dot, ring], { opacity: 0, duration: 0.3 });
       isActive = false;
     };
 
@@ -84,6 +110,7 @@ export function CustomCursor() {
     document.documentElement.addEventListener("mouseleave", onMouseLeave);
 
     return () => {
+      gsap.ticker.remove(ticker);
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseover", onMouseOver);
       window.removeEventListener("mousedown", onMouseDown);
@@ -93,10 +120,17 @@ export function CustomCursor() {
   }, []);
 
   return (
-    <div
-      ref={cursorRef}
-      className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-4 w-4 rounded-full bg-brass mix-blend-difference opacity-0 md:block"
-      style={{ willChange: "transform, opacity" }}
-    />
+    <>
+      <div
+        ref={ringRef}
+        className="pointer-events-none fixed left-0 top-0 z-[9998] hidden h-10 w-10 rounded-full border border-oyster/50 opacity-0 md:block"
+        style={{ willChange: "transform, opacity, background-color, border-color" }}
+      />
+      <div
+        ref={dotRef}
+        className="pointer-events-none fixed left-0 top-0 z-[9999] hidden h-2 w-2 rounded-full bg-oyster opacity-0 md:block"
+        style={{ willChange: "transform, opacity" }}
+      />
+    </>
   );
 }
