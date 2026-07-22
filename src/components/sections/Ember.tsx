@@ -64,16 +64,18 @@ export function Ember() {
         </div>
       </div>
 
-      <figure data-fade data-fade-self className="mt-16">
-        <img
-          src="/images/ember/table.jpg"
-          alt="One long table set outside at golden hour"
-          className="w-full object-cover"
-          style={{ aspectRatio: "16/9", maxHeight: "52svh", borderRadius: 2 }}
-        />
-        <figcaption className="annot ink mt-3">
-          one long table · outside when the weather holds
-        </figcaption>
+      <figure data-fade data-fade-self className="mt-16 grid grid-cols-12 gap-x-6">
+        <div className="col-span-12 md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3">
+          <img
+            src="/images/ember/table.jpg"
+            alt="One long table set outside at golden hour"
+            className="w-full object-cover"
+            style={{ aspectRatio: "16/9", maxHeight: "60svh", borderRadius: 2 }}
+          />
+          <figcaption className="annot ink mt-4 text-right">
+            one long table · outside when the weather holds
+          </figcaption>
+        </div>
       </figure>
     </section>
   );
