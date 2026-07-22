@@ -13,8 +13,11 @@ export function Ember() {
     >
       <p className="annot ink">golden hour · the fire kindles</p>
 
-      <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6">
-        <div className="col-span-12 md:col-span-5 md:-ml-16">
+      <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
+        <div
+          data-reveal-media
+          className="reveal-frame col-span-12 md:col-span-5 md:-ml-16"
+        >
           <img
             src="/images/ember/coals.jpg"
             alt="Snapper over the coals"
@@ -23,7 +26,10 @@ export function Ember() {
           />
         </div>
 
-        <div className="col-span-12 mt-12 md:col-span-5 md:col-start-8 md:mt-[8svh]">
+        <div
+          data-fade
+          className="col-span-12 mt-12 md:col-span-5 md:col-start-8 md:mt-[8svh]"
+        >
           <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
             Ember
           </h2>
@@ -74,6 +80,20 @@ export function Ember() {
           />
           <figcaption className="annot ink mt-4 text-right">
             one long table · outside when the weather holds
+          </figcaption>
+        </div>
+      </figure>
+
+      <figure data-fade data-fade-self className="mt-[12svh] grid grid-cols-12 gap-x-6">
+        <div className="col-span-12 md:col-span-5 md:col-start-2 lg:col-span-4 lg:col-start-2">
+          <img
+            src="/images/ember/dish.jpg"
+            alt="Beautifully plated coastal seafood dish"
+            className="w-full object-cover"
+            style={{ aspectRatio: "4/5", borderRadius: 2 }}
+          />
+          <figcaption className="annot ink mt-4">
+            fresh catch · from the bay to the fire
           </figcaption>
         </div>
       </figure>

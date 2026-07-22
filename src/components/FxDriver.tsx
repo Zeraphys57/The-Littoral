@@ -93,12 +93,37 @@ export function FxDriver() {
         gsap.to(items, {
           autoAlpha: 1,
           y: 0,
-          duration: 1.1,
-          ease: "power3.out",
-          stagger: 0.14,
-          scrollTrigger: { trigger: box, start: "top 85%", once: true },
+          duration: 1.2,
+          // signature ease: a long, luxurious deceleration (Premium/Fluid) so
+          // content settles like water finding its level rather than snapping in
+          ease: "expo.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: box, start: "top 82%", once: true },
         });
       });
+
+      // Editorial media unveil (the AYANA move) — the secondary motion layer.
+      // Each photo rises and fades while a slow ken-burns scale settles it into
+      // its frame; the .reveal-frame clips the overscan so nothing spills past
+      // the image, and the picture leads its section's text by a beat. Hidden
+      // state is JS-set, so no-JS / reduced motion always show the still photo.
+      document
+        .querySelectorAll<HTMLElement>("[data-reveal-media]")
+        .forEach((el) => {
+          const img = el.querySelector<HTMLElement>("img");
+          const delay = parseFloat(el.dataset.revealDelay ?? "0");
+          gsap.set(el, { autoAlpha: 0, y: 64 });
+          if (img) gsap.set(img, { scale: 1.14, transformOrigin: "50% 55%" });
+          const tl = gsap.timeline({
+            delay,
+            scrollTrigger: { trigger: el, start: "top 84%", once: true },
+          });
+          tl.to(el, { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out" }, 0);
+          if (img) {
+            // the image settles a beat longer than the frame — follow-through
+            tl.to(img, { scale: 1.0, duration: 1.9, ease: "expo.out" }, 0);
+          }
+        });
 
       // 02 · Arrival — line-by-line masked reveal, timed to scroll
       document

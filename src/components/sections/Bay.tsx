@@ -58,25 +58,33 @@ export function Bay() {
         </div>
       </div>
 
-      <div data-fade className="mt-14 grid grid-cols-12 gap-x-6 gap-y-6">
-        <figure className="col-span-12 md:col-span-6">
-          <img
-            src="/images/bay/headland.jpg"
-            alt="The headland seen from the water at first light"
-            className="w-full object-cover"
-            style={{ aspectRatio: "4/3", borderRadius: 2 }}
-          />
+      <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-6">
+        <figure data-reveal-media className="col-span-12 md:col-span-6">
+          <div className="reveal-frame">
+            <img
+              src="/images/bay/headland.jpg"
+              alt="The headland seen from the water at first light"
+              className="w-full object-cover"
+              style={{ aspectRatio: "4/3", borderRadius: 2 }}
+            />
+          </div>
           <figcaption className="annot ink mt-3">
             the headland, from the water
           </figcaption>
         </figure>
-        <figure className="col-span-12 md:col-span-6">
-          <img
-            src="/images/bay/pools.jpg"
-            alt="Bare rock pools on wet stone at low tide"
-            className="w-full object-cover"
-            style={{ aspectRatio: "4/3", borderRadius: 2 }}
-          />
+        <figure
+          data-reveal-media
+          data-reveal-delay="0.12"
+          className="col-span-12 md:col-span-6"
+        >
+          <div className="reveal-frame">
+            <img
+              src="/images/bay/pools.jpg"
+              alt="Bare rock pools on wet stone at low tide"
+              className="w-full object-cover"
+              style={{ aspectRatio: "4/3", borderRadius: 2 }}
+            />
+          </div>
           <figcaption className="annot ink mt-3">
             the rock pools, bare at low water
           </figcaption>

@@ -223,6 +223,18 @@ select.field-input {
   will-change: transform;
 }
 
+/* Editorial media unveil frame — clips the ken-burns overscan to the photo so
+   the settle never spills onto neighbouring content. The hidden/scaled state is
+   JS-set by FxDriver, so no-JS and reduced motion always show the full, still
+   image; this rule only bounds the animation. */
+.reveal-frame {
+  overflow: clip;
+  border-radius: 2px;
+}
+.reveal-frame > img {
+  will-change: transform;
+}
+
 /* The rooms track: an editorial stack by default; FxDriver adds .is-stacked
    on wide motion-allowed screens, folding the panels into one grid cell for
    the pinned room-to-room reveal. */
