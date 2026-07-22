@@ -35,7 +35,9 @@ export function Staying() {
       className="relative min-h-svh px-6 py-[15svh] md:px-16"
       aria-label="Staying here"
     >
-      <p className="annot ink">nightfall approaches · the resort rests</p>
+      <p data-reveal-label className="annot ink">
+        nightfall approaches · the resort rests
+      </p>
 
       <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 md:col-span-4">

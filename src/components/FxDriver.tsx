@@ -87,7 +87,12 @@ export function FxDriver() {
       document.querySelectorAll<HTMLElement>("[data-fade]").forEach((box) => {
         const items = box.hasAttribute("data-fade-self")
           ? [box]
-          : (Array.from(box.children) as HTMLElement[]);
+          : (Array.from(box.children) as HTMLElement[]).filter(
+              // headings and photos carry their own reveal — don't double them
+              (c) =>
+                !c.hasAttribute("data-reveal-head") &&
+                !c.hasAttribute("data-reveal-media"),
+            );
         if (!items.length) return;
         gsap.set(items, { autoAlpha: 0, y: 50 });
         gsap.to(items, {
@@ -123,6 +128,51 @@ export function FxDriver() {
             // the image settles a beat longer than the frame — follow-through
             tl.to(img, { scale: 1.0, duration: 1.9, ease: "expo.out" }, 0);
           }
+        });
+
+      // Section labels — the little logbook line that opens each section is
+      // drawn on left-to-right like a pen stroke, firing first so the section
+      // announces itself before the heading rises. clipPath only (no DOM
+      // change), so it's safe even on the client-rendered sections.
+      document
+        .querySelectorAll<HTMLElement>("[data-reveal-label]")
+        .forEach((el) => {
+          gsap.set(el, {
+            clipPath: "inset(-0.15em 100% -0.15em 0)",
+            autoAlpha: 0,
+          });
+          gsap.to(el, {
+            clipPath: "inset(-0.15em 0% -0.15em 0)",
+            autoAlpha: 1,
+            duration: 1.0,
+            ease: "power2.out",
+            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          });
+        });
+
+      // Section headings rise from behind their own baseline — a masked lift,
+      // the same device as the Arrival lines, so headings read as authored, not
+      // faded. The wrapping span is created here (not in the markup) and only
+      // on the static sections, so it never fights a React re-render.
+      document
+        .querySelectorAll<HTMLElement>("[data-reveal-head]")
+        .forEach((el) => {
+          const inner = document.createElement("span");
+          inner.style.display = "inline-block";
+          inner.style.willChange = "transform";
+          while (el.firstChild) inner.appendChild(el.firstChild);
+          el.appendChild(inner);
+          el.style.display = "block";
+          el.style.overflow = "clip";
+          el.style.paddingBlockEnd = "0.14em";
+          el.style.marginBlockEnd = "-0.14em";
+          gsap.set(inner, { yPercent: 120 });
+          gsap.to(inner, {
+            yPercent: 0,
+            duration: 1.15,
+            ease: "expo.out",
+            scrollTrigger: { trigger: el, start: "top 86%", once: true },
+          });
         });
 
       // 02 · Arrival — line-by-line masked reveal, timed to scroll

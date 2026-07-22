@@ -11,11 +11,14 @@ export function Ember() {
       className="relative min-h-svh px-6 py-[14svh] md:px-16"
       aria-label="Ember, the kitchen"
     >
-      <p className="annot ink">golden hour · the fire kindles</p>
+      <p data-reveal-label className="annot ink">golden hour · the fire kindles</p>
 
       <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div data-fade className="col-span-12 md:col-span-7 lg:col-span-6">
-          <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
+          <h2
+            data-reveal-head
+            className="font-display ink-strong text-3xl font-medium md:text-4xl"
+          >
             Ember
           </h2>
           <p className="ink mt-6 text-lg font-light leading-relaxed">

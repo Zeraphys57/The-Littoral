@@ -13,10 +13,15 @@ export function Gallery() {
       className="relative min-h-svh px-6 py-[14svh] md:px-16"
       aria-label="Gallery"
     >
-      <p className="annot ink">twilight moments · echoes of the day</p>
+      <p data-reveal-label className="annot ink">
+        twilight moments · echoes of the day
+      </p>
 
       <div data-fade className="mt-[5svh] grid grid-cols-12 gap-x-6 gap-y-10">
-        <h2 className="font-display col-span-12 text-3xl font-medium text-foam md:col-span-3 md:text-4xl">
+        <h2
+          data-reveal-head
+          className="font-display col-span-12 text-3xl font-medium text-foam md:col-span-3 md:text-4xl"
+        >
           Seen from here
         </h2>
         <GalleryStage />

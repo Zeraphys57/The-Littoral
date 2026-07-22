@@ -12,14 +12,17 @@ export function Bay() {
       className="relative min-h-svh px-6 py-[14svh] md:px-16"
       aria-label="The bay"
     >
-      <p className="annot ink">sunlit bay · clear waters</p>
+      <p data-reveal-label className="annot ink">sunlit bay · clear waters</p>
 
       <div className="mt-[6svh] grid grid-cols-12 items-start gap-x-6">
         <div
           data-plx="-3"
           className="col-span-12 md:col-span-4 md:col-start-1 md:pt-[6svh]"
         >
-          <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
+          <h2
+            data-reveal-head
+            className="font-display ink-strong text-3xl font-medium md:text-4xl"
+          >
             The bay
           </h2>
           <div className="ink mt-7 max-w-md space-y-5 text-base font-light leading-relaxed md:text-lg">
