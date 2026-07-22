@@ -14,13 +14,17 @@ export type DayStop = {
   sun: string;
 };
 
+// Warm, bright coastal palette to match the photography: turquoise water
+// across the day, warm skies. Dusk/night keep their low luminance so the
+// LightEngine still flips annotation ink to light over the dark evening
+// sections (Staying/Reserve/Footer) — only the daytime brightens.
 export const DAY_LUT: DayStop[] = [
-  { name: "dawn",    time: "05:48", sky: "#C9B7B0", deep: "#24323B", shallow: "#6E7E7E", sun: "#E9C7A0" },
-  { name: "morning", time: "09:30", sky: "#CBD3CE", deep: "#1E4652", shallow: "#4E8791", sun: "#F0DDBE" },
-  { name: "midday",  time: "12:45", sky: "#DDE4DE", deep: "#1C5A66", shallow: "#4FA0A6", sun: "#F6EDD8" },
-  { name: "golden",  time: "17:20", sky: "#E3C79B", deep: "#17454E", shallow: "#4A8A82", sun: "#E8A657" },
-  { name: "dusk",    time: "19:05", sky: "#6E5F6B", deep: "#10303A", shallow: "#2E5A5F", sun: "#C6603C" },
-  { name: "night",   time: "22:10", sky: "#0C1620", deep: "#071820", shallow: "#123039", sun: "#B98A4B" },
+  { name: "dawn",    time: "05:48", sky: "#E8CDBE", deep: "#1C4E5C", shallow: "#5EA6B4", sun: "#F2D1A2" },
+  { name: "morning", time: "09:30", sky: "#CBDEE2", deep: "#176580", shallow: "#4DB2C4", sun: "#F4E3C4" },
+  { name: "midday",  time: "12:45", sky: "#D6E8E8", deep: "#17738F", shallow: "#3CBDD0", sun: "#FAF1DC" },
+  { name: "golden",  time: "17:20", sky: "#EEC994", deep: "#1D6472", shallow: "#52A8A2", sun: "#EFAA5A" },
+  { name: "dusk",    time: "19:05", sky: "#7A5F5A", deep: "#17434F", shallow: "#3A6E74", sun: "#D67440" },
+  { name: "night",   time: "22:10", sky: "#0E1A24", deep: "#0A2632", shallow: "#17434C", sun: "#C28C4C" },
 ];
 
 export type DaySample = {

@@ -37,7 +37,7 @@ export function Staying() {
     >
       <p className="annot ink">08 · dusk · tide 0.6 m ↓</p>
 
-      <div className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
+      <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
         <div className="col-span-12 md:col-span-4">
           <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
             Staying here

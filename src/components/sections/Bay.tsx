@@ -58,7 +58,7 @@ export function Bay() {
         </div>
       </div>
 
-      <div className="mt-14 grid grid-cols-12 gap-x-6 gap-y-6">
+      <div data-fade className="mt-14 grid grid-cols-12 gap-x-6 gap-y-6">
         <figure className="col-span-12 md:col-span-6">
           <img
             src="/images/bay/headland.jpg"

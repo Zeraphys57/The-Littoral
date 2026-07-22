@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
+import { KernelSize, type BloomEffect } from "postprocessing";
 import { usePrefersReducedMotion, isLowPowerDevice } from "@/lib/motion";
 import { Water } from "./water/Water";
 import { scrollState } from "@/lib/scroll";
+import { sunPosition } from "@/lib/day-lut";
 
 /**
  * The one persistent WebGL surface (§3). Fixed behind all content, mounted
@@ -37,8 +40,51 @@ export function SceneCanvas() {
         <InvalidateLoop />
         <CameraRig />
         <Water />
+        {typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).has("nofx") ? null : (
+          <WaterFx />
+        )}
       </Canvas>
     </div>
+  );
+}
+
+/**
+ * Post-processing (§6). One EffectComposer, one Bloom — nothing showy. The
+ * water shader now hands the composer linear colour, so the composited base
+ * reproduces the day-LUT palette exactly; bloom only lifts the sun-glitter and
+ * the hottest crests, which alone cross the luminance threshold. Intensity
+ * rides the sun's arc: the glitter glows through the day and fades to nothing
+ * once the sun is under and the water goes dark. Alpha is preserved, so the
+ * sky above the horizon stays transparent over the DayField.
+ */
+function WaterFx() {
+  const bloom = useRef<BloomEffect>(null);
+
+  useFrame(() => {
+    const b = bloom.current;
+    if (!b) return;
+    // sun height → how much the glitter is allowed to bloom
+    const sunY = sunPosition(scrollState.progress)[1];
+    const up = Math.min(1, Math.max(0, (sunY + 0.4) / 1.2));
+    b.intensity = 0.5 + up * 0.7;
+  });
+
+  // A smooth Kawase blur, deliberately NOT mipmapBlur: the mipmap chain
+  // stair-steps high-contrast content into blocky pixels along the water/sky
+  // edge, whereas a Kawase convolution stays smooth. High threshold keeps it to
+  // the hottest glint cores; the shader already fades the glitter off before the
+  // horizon (see glintFade), so nothing bright rides the transparent edge.
+  return (
+    <EffectComposer multisampling={4}>
+      <Bloom
+        ref={bloom}
+        kernelSize={KernelSize.LARGE}
+        luminanceThreshold={0.9}
+        luminanceSmoothing={0.08}
+        intensity={1.0}
+      />
+    </EffectComposer>
   );
 }
 

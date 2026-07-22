@@ -15,7 +15,7 @@ export function Footer() {
       className="relative px-6 pb-24 pt-[12svh] md:px-16"
       aria-label="Footer"
     >
-      <div className="grid grid-cols-12 gap-x-6 gap-y-12">
+      <div data-fade className="grid grid-cols-12 gap-x-6 gap-y-12">
         <form
           className="col-span-12 md:col-span-4"
           aria-label="Newsletter"

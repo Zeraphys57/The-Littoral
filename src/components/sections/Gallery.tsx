@@ -15,7 +15,7 @@ export function Gallery() {
     >
       <p className="annot ink">07 · dusk · tide 0.8 m ↓</p>
 
-      <div className="mt-[5svh] grid grid-cols-12 gap-x-6 gap-y-10">
+      <div data-fade className="mt-[5svh] grid grid-cols-12 gap-x-6 gap-y-10">
         <h2 className="font-display col-span-12 text-3xl font-medium text-foam md:col-span-3 md:text-4xl">
           Seen from here
         </h2>

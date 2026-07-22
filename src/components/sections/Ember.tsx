@@ -13,7 +13,7 @@ export function Ember() {
     >
       <p className="annot ink">05 · golden hour · tide 1.4 m ↓</p>
 
-      <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
+      <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div className="col-span-12 md:col-span-5 md:-ml-16">
           <img
             src="/images/ember/coals.jpg"
@@ -64,7 +64,7 @@ export function Ember() {
         </div>
       </div>
 
-      <figure className="mt-16">
+      <figure data-fade data-fade-self className="mt-16">
         <img
           src="/images/ember/table.jpg"
           alt="One long table set outside at golden hour"

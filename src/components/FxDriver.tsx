@@ -78,6 +78,28 @@ export function FxDriver() {
     );
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Unified section reveal (AYANA-style): content lifts and fades in as
+      // each section crosses into view, rising out of the day-lit field so the
+      // colour behind it carries continuously from one section into the next.
+      // The hidden state is set here in JS, so no-JS and reduced motion always
+      // show everything (§10). data-fade staggers a box's children; add
+      // data-fade-self to fade the element itself as one unit.
+      document.querySelectorAll<HTMLElement>("[data-fade]").forEach((box) => {
+        const items = box.hasAttribute("data-fade-self")
+          ? [box]
+          : (Array.from(box.children) as HTMLElement[]);
+        if (!items.length) return;
+        gsap.set(items, { autoAlpha: 0, y: 50 });
+        gsap.to(items, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 1.1,
+          ease: "power3.out",
+          stagger: 0.14,
+          scrollTrigger: { trigger: box, start: "top 85%", once: true },
+        });
+      });
+
       // 02 · Arrival — line-by-line masked reveal, timed to scroll
       document
         .querySelectorAll<HTMLElement>("[data-reveal-lines]")

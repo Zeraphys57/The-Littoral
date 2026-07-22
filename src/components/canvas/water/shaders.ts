@@ -84,6 +84,15 @@ export const waterFragment = /* glsl */ `
   varying vec3 vNormal;
   varying float vCrest;
 
+  // exact inverse of three's output sRGB encode. The scene renders through
+  // an EffectComposer (linear working space), so we hand the composer linear
+  // colour and its output pass re-encodes to sRGB — reproducing the authored
+  // palette bit-for-bit while giving the bloom pass true HDR luminance.
+  vec3 sRGBToLinear(vec3 c) {
+    return mix(pow((c + 0.055) / 1.055, vec3(2.4)), c / 12.92,
+               vec3(lessThanEqual(c, vec3(0.04045))));
+  }
+
   // cheap hash noise for foam breakup
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -127,16 +136,22 @@ export const waterFragment = /* glsl */ `
     float lane = pow(max(dot(normalize(vec3(uSun.x, 0.0, uSun.z)),
                              normalize(vec3(vWorldPos.x, 0.0, vWorldPos.z))), 0.0), 8.0);
     float glint = spec * mix(1.1, 0.35, sunHigh) + spec * lane * 0.7 * (1.0 - sunHigh);
-    col += uSunColor * min(glint, 0.85) * sunVis;
+    // Fade the glitter out before it reaches the horizon. Bright pixels sitting
+    // on the transparent water/sky edge are what the bloom pass stair-steps into
+    // blocky mips; keeping the far band free of them removes the artefact at the
+    // source, and losing distant glitter to haze reads as natural anyway.
+    float glintFade = 1.0 - smoothstep(70.0, 112.0, dist);
+    col += uSunColor * min(glint, 0.85) * sunVis * glintFade;
 
     // faint pre-dawn shimmer so the water never reads dead when the sun is under
-    col += uSunColor * spec * 0.25 * (1.0 - sunVis);
+    col += uSunColor * spec * 0.25 * (1.0 - sunVis) * glintFade;
 
     // crest foam, broken up with noise, kept quiet — this is a calm bay
     float foamNoise = noise(vWorldPos.xz * 1.6 + uTime * 0.35);
     float foam = smoothstep(0.32, 0.75, vCrest) * foamNoise;
     col = mix(col, mix(uShallow, uSky, 0.6), foam * 0.35);
 
-    gl_FragColor = vec4(col, 1.0);
+    // hand off linear colour to the composer (see sRGBToLinear above)
+    gl_FragColor = vec4(sRGBToLinear(col), 1.0);
   }
 `;

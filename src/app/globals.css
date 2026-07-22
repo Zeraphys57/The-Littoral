@@ -5,9 +5,9 @@
  * Deep-water-led palette. --brass is the only accent.
  */
 @theme {
-  --color-abyss: #0b2027;
-  --color-tide: #173f4c;
-  --color-shallow: #3e7c87;
+  --color-abyss: #0c2830;
+  --color-tide: #175260;
+  --color-shallow: #45a6b8;
   --color-oyster: #e4ded0;
   --color-foam: #eff1ec;
   --color-brass: #b98a4b;
@@ -27,10 +27,10 @@
 :root {
   /* Live day-light values — written by the light engine, read by scrims/grounds.
      Defaults are the dawn stop. */
-  --day-sky: #c9b7b0;
-  --day-deep: #24323b;
-  --day-shallow: #6e7e7e;
-  --day-sun: #e9c7a0;
+  --day-sky: #e8cdbe;
+  --day-deep: #1c4e5c;
+  --day-shallow: #5ea6b4;
+  --day-sun: #f2d1a2;
 
   /* Ink for text sitting directly on the sky — flipped light/dark by the
      light engine as the day turns. Dawn sky is pale, so ink starts dark. */
@@ -46,11 +46,11 @@
 /* Each carries a plain fallback first — browsers without color-mix
    (Safari < 16.2) keep a solid, AA-safe surface. */
 .scrim-sky {
-  background: rgba(201, 183, 176, 0.8);
+  background: rgba(232, 205, 190, 0.8);
   background: color-mix(in srgb, var(--day-sky) 80%, transparent);
 }
 .scrim-deep {
-  background: rgba(36, 50, 59, 0.82);
+  background: rgba(28, 78, 92, 0.82);
   background: color-mix(in srgb, var(--day-deep) 82%, transparent);
 }
 
@@ -129,7 +129,7 @@ h3.font-display {
 /* Labels that ride the tide-line mask it like labels on a real chart —
    a faint day-lit pane keeps them legible over whatever passes beneath. */
 .line-label {
-  background: rgba(201, 183, 176, 0.55);
+  background: rgba(232, 205, 190, 0.55);
   background: color-mix(in srgb, var(--day-sky) 55%, transparent);
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
