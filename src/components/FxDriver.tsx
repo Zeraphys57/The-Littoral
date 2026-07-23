@@ -77,6 +77,57 @@ export function FxDriver() {
       },
     );
 
+    // 07 · Gallery — Pinned horizontal scroll. Wide screens only.
+    mm.add(
+      "(prefers-reduced-motion: no-preference) and (min-width: 768px)",
+      () => {
+        const section = document.getElementById("gallery");
+        const track = document.getElementById("gallery-track");
+        if (!section || !track) return;
+
+        const getScrollAmount = () => {
+          let trackWidth = track.scrollWidth;
+          // Calculate max horizontal scroll to show the last image with some right padding
+          return -(trackWidth - window.innerWidth + (window.innerWidth * 0.15)); 
+        };
+
+        const images = gsap.utils.toArray<HTMLElement>(".gallery-img", track);
+        // Ensure images are slightly larger to allow parallax
+        gsap.set(images, { scale: 1.15 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "center center",
+            end: () => `+=${getScrollAmount() * -1}`,
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        });
+
+        // Translate the track horizontally
+        tl.to(track, {
+          x: getScrollAmount,
+          ease: "none",
+        });
+
+        // Add subtle parallax to the images inside the track as it scrolls
+        images.forEach((img) => {
+          gsap.set(img, { xPercent: -10 });
+          tl.to(
+            img,
+            {
+              xPercent: 10,
+              ease: "none",
+            },
+            0
+          );
+        });
+      },
+    );
+
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       // Unified section reveal (AYANA-style): content lifts and fades in as
       // each section crosses into view, rising out of the day-lit field so the
@@ -119,15 +170,32 @@ export function FxDriver() {
           const img = el.querySelector<HTMLElement>("img");
           const delay = parseFloat(el.dataset.revealDelay ?? "0");
           gsap.set(el, { autoAlpha: 0, y: 64 });
-          if (img) gsap.set(img, { scale: 1.14, transformOrigin: "50% 55%" });
+          if (img) gsap.set(img, { scale: 1.24, transformOrigin: "50% 50%" });
           const tl = gsap.timeline({
             delay,
             scrollTrigger: { trigger: el, start: "top 84%", once: true },
           });
           tl.to(el, { autoAlpha: 1, y: 0, duration: 1.2, ease: "expo.out" }, 0);
           if (img) {
-            // the image settles a beat longer than the frame — follow-through
-            tl.to(img, { scale: 1.0, duration: 1.9, ease: "expo.out" }, 0);
+            // settle a beat longer than the frame (follow-through) but keep a
+            // little overscan so the photo has room to drift inside the clip
+            tl.to(img, { scale: 1.14, duration: 1.9, ease: "expo.out" }, 0);
+            // …then the photo glides against the scroll within its frame — a
+            // contained parallax that gives the section-to-section handoff depth
+            gsap.fromTo(
+              img,
+              { yPercent: 5 },
+              {
+                yPercent: -5,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: el,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              },
+            );
           }
         });
 

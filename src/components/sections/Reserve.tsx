@@ -26,7 +26,11 @@ export function Reserve() {
       <Stars />
       <p data-reveal-label className="annot ink">under the stars · secure your stay</p>
 
-      <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-14">
+      <div
+        data-fade
+        data-plx="2"
+        className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-14"
+      >
         <div className="col-span-12 md:col-span-5">
           <h2
             className="font-display font-medium text-foam"

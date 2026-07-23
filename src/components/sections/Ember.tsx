@@ -13,7 +13,7 @@ export function Ember() {
     >
       <p data-reveal-label className="annot ink">golden hour · the fire kindles</p>
 
-      <div className="mt-[6svh] grid grid-cols-12 gap-x-6">
+      <div data-plx="3" className="mt-[6svh] grid grid-cols-12 gap-x-6">
         <div data-fade className="col-span-12 md:col-span-7 lg:col-span-6">
           <h2
             data-reveal-head

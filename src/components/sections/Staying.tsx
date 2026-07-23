@@ -39,7 +39,7 @@ export function Staying() {
         nightfall approaches · the resort rests
       </p>
 
-      <div className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
+      <div data-plx="3" className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
         <div data-fade className="col-span-12 md:col-span-4">
           <h2
             data-reveal-head
