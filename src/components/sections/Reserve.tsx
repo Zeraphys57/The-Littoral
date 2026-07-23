@@ -42,7 +42,7 @@ export function Reserve() {
             <p>
               <a
                 href="mailto:stay@thelittoral.au"
-                className="text-oyster/80 transition-colors hover:text-brass"
+                className="link-underline text-oyster/80 transition-colors hover:text-brass"
               >
                 stay@thelittoral.au
               </a>
@@ -113,7 +113,7 @@ export function Reserve() {
 
           <button
             type="submit"
-            className="mt-9 w-full bg-brass px-8 py-4 text-sm font-medium tracking-[0.14em] text-abyss uppercase transition-colors hover:bg-[color-mix(in_srgb,var(--color-brass)_85%,white)] active:translate-y-px md:w-auto"
+            className="btn mt-9 w-full bg-brass px-8 py-4 text-sm font-medium tracking-[0.14em] text-abyss uppercase hover:bg-[color-mix(in_srgb,var(--color-brass)_85%,white)] md:w-auto"
             style={{ borderRadius: 2 }}
           >
             Check dates

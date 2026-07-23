@@ -38,7 +38,7 @@ export function Footer() {
             />
             <button
               type="submit"
-              className="border border-brass px-5 py-2.5 text-sm text-oyster transition-colors hover:bg-brass hover:text-abyss active:translate-y-px"
+              className="btn border border-brass px-5 py-2.5 text-sm text-oyster hover:bg-brass hover:text-abyss"
               style={{ borderRadius: 2 }}
             >
               Add me
@@ -63,7 +63,7 @@ export function Footer() {
               href="https://instagram.com"
               rel="noreferrer noopener"
               target="_blank"
-              className="transition-colors hover:text-brass"
+              className="link-underline transition-colors hover:text-brass"
             >
               instagram
             </a>
@@ -71,7 +71,7 @@ export function Footer() {
           <p>
             <a
               href="mailto:stay@thelittoral.au"
-              className="transition-colors hover:text-brass"
+              className="link-underline transition-colors hover:text-brass"
             >
               stay@thelittoral.au
             </a>

@@ -39,9 +39,12 @@ export function Staying() {
         nightfall approaches · the resort rests
       </p>
 
-      <div data-fade className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
-        <div className="col-span-12 md:col-span-4">
-          <h2 className="font-display ink-strong text-3xl font-medium md:text-4xl">
+      <div className="mt-[6svh] grid grid-cols-12 gap-x-6 gap-y-12">
+        <div data-fade className="col-span-12 md:col-span-4">
+          <h2
+            data-reveal-head
+            className="font-display ink-strong text-3xl font-medium md:text-4xl"
+          >
             Staying here
           </h2>
           <p className="ink mt-6 max-w-sm text-lg font-light leading-relaxed">
@@ -57,8 +60,8 @@ export function Staying() {
           <div className="grid grid-cols-1 gap-x-10 gap-y-11 sm:grid-cols-2">
             <div className="space-y-11">
               <div>
-                <p className="annot ink mb-1">in every room</p>
-                <ul>
+                <p data-reveal-label className="annot ink mb-1">in every room</p>
+                <ul data-stagger>
                   {INCLUDED.map((line) => (
                     <li
                       key={line}
@@ -71,8 +74,8 @@ export function Staying() {
               </div>
 
               <div>
-                <p className="annot ink mb-1">the house</p>
-                <ul>
+                <p data-reveal-label className="annot ink mb-1">the house</p>
+                <ul data-stagger>
                   {HOUSE.map((line) => (
                     <li
                       key={line}
@@ -86,8 +89,8 @@ export function Staying() {
             </div>
 
             <div>
-              <p className="annot ink mb-1">the terms</p>
-              <dl>
+              <p data-reveal-label className="annot ink mb-1">the terms</p>
+              <dl data-stagger>
                 {TERMS.map((t) => (
                   <div
                     key={t.k}

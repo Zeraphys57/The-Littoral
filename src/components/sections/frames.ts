@@ -8,4 +8,8 @@ export const GALLERY_FRAMES: { slot: string; file: string }[] = [
   { slot: "the long table, laid for dinner", file: "04" },
   { slot: "the pool, late in the day", file: "05" },
   { slot: "the boathouse, lamp on at dusk", file: "06" },
+  { slot: "pristine white sand, calm waves rolling in", file: "07" },
+  { slot: "wooden stairs winding down the coastal cliff", file: "08" },
+  { slot: "a serene spa with the ocean breeze", file: "09" },
+  { slot: "a sophisticated cocktail overlooking the bay", file: "10" },
 ];

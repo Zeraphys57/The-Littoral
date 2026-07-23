@@ -88,10 +88,11 @@ export function FxDriver() {
         const items = box.hasAttribute("data-fade-self")
           ? [box]
           : (Array.from(box.children) as HTMLElement[]).filter(
-              // headings and photos carry their own reveal — don't double them
+              // headings, photos and stagger-lists carry their own reveal
               (c) =>
                 !c.hasAttribute("data-reveal-head") &&
-                !c.hasAttribute("data-reveal-media"),
+                !c.hasAttribute("data-reveal-media") &&
+                !c.hasAttribute("data-stagger"),
             );
         if (!items.length) return;
         gsap.set(items, { autoAlpha: 0, y: 50 });
@@ -129,6 +130,23 @@ export function FxDriver() {
             tl.to(img, { scale: 1.0, duration: 1.9, ease: "expo.out" }, 0);
           }
         });
+
+      // List / detail rows cascade in one after another — the secondary motion
+      // that gives a block of copy life instead of arriving as one slab. Tight
+      // stagger, well under the ~400ms budget so it never drags.
+      document.querySelectorAll<HTMLElement>("[data-stagger]").forEach((box) => {
+        const rows = Array.from(box.children) as HTMLElement[];
+        if (!rows.length) return;
+        gsap.set(rows, { autoAlpha: 0, y: 24 });
+        gsap.to(rows, {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.85,
+          ease: "expo.out",
+          stagger: 0.07,
+          scrollTrigger: { trigger: box, start: "top 85%", once: true },
+        });
+      });
 
       // Section labels — the little logbook line that opens each section is
       // drawn on left-to-right like a pen stroke, firing first so the section

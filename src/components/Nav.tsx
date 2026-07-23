@@ -56,7 +56,7 @@ export function Nav() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="annot ink transition-colors hover:text-brass"
+                className="annot ink link-underline transition-colors hover:text-brass"
               >
                 {l.label}
               </a>
@@ -65,7 +65,7 @@ export function Nav() {
         </ul>
         <a
           href="#reserve"
-          className="bg-brass px-4 py-2 text-xs font-medium tracking-[0.14em] text-abyss uppercase transition-colors hover:bg-[color-mix(in_srgb,var(--color-brass)_85%,white)] active:translate-y-px"
+          className="btn bg-brass px-4 py-2 text-xs font-medium tracking-[0.14em] text-abyss uppercase hover:bg-[color-mix(in_srgb,var(--color-brass)_85%,white)]"
           style={{ borderRadius: 2 }}
         >
           Reserve

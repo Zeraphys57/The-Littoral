@@ -183,7 +183,10 @@ h3.font-display {
   font-variant-numeric: tabular-nums;
   padding: 0.7rem 0.85rem;
   width: 100%;
-  transition: border-color 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.25s ease,
+    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .field-input:hover {
   border-color: color-mix(in srgb, var(--color-rope) 60%, transparent);
@@ -192,6 +195,9 @@ h3.font-display {
   outline: 1px solid var(--color-brass);
   outline-offset: 2px;
   border-color: var(--color-brass);
+  /* a soft brass wash so focusing a field feels like it lights up */
+  background-color: color-mix(in srgb, var(--color-abyss) 55%, var(--color-tide));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brass) 16%, transparent);
 }
 .field-input::placeholder {
   color: color-mix(in srgb, var(--color-rope) 70%, transparent);
@@ -233,6 +239,49 @@ select.field-input {
 }
 .reveal-frame > img {
   will-change: transform;
+}
+
+/* Micro-interactions — the interaction layer (Premium/Fluid): a small, sure
+   lift on hover and a firm settle on press. Transform/shadow only; the
+   reduced-motion rule at the foot of the file drops the transitions to
+   instant, so the states still register without any movement. */
+.btn {
+  transition:
+    transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.28s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  will-change: transform;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -12px rgba(6, 20, 26, 0.7);
+}
+.btn:active {
+  transform: translateY(0);
+  transition-duration: 0.09s;
+}
+
+/* Links draw their underline on from the left rather than blinking it in. */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.15em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
 }
 
 /* The rooms track: an editorial stack by default; FxDriver adds .is-stacked

@@ -26,7 +26,7 @@ export function Ember() {
             table.
           </p>
 
-          <ul className="mt-10">
+          <ul data-stagger className="mt-10">
             {[
               "Line-caught snapper, native pepperberry, burnt lemon.",
               "Pipis in brown butter, bread warmed on the coals.",
