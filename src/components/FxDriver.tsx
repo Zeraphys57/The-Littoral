@@ -85,15 +85,20 @@ export function FxDriver() {
         const track = document.getElementById("gallery-track");
         if (!section || !track) return;
 
+        // pinned mode owns the horizontal motion; drop the native scroll/snap
+        // fallback (which carries mobile + reduced motion) while it's live
+        const scroller = track.parentElement;
+        scroller?.classList.add("gallery-hpin");
+
         const getScrollAmount = () => {
-          let trackWidth = track.scrollWidth;
-          // Calculate max horizontal scroll to show the last image with some right padding
-          return -(trackWidth - window.innerWidth + (window.innerWidth * 0.15)); 
+          const trackWidth = track.scrollWidth;
+          // max horizontal travel, leaving ~15vw of breathing room at the end
+          return -(trackWidth - window.innerWidth + window.innerWidth * 0.15);
         };
 
         const images = gsap.utils.toArray<HTMLElement>(".gallery-img", track);
-        // Ensure images are slightly larger to allow parallax
-        gsap.set(images, { scale: 1.15 });
+        // a little overscan so the images can parallax without baring an edge
+        gsap.set(images, { scale: 1.2 });
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -115,16 +120,18 @@ export function FxDriver() {
 
         // Add subtle parallax to the images inside the track as it scrolls
         images.forEach((img) => {
-          gsap.set(img, { xPercent: -10 });
+          gsap.set(img, { xPercent: -7 });
           tl.to(
             img,
             {
-              xPercent: 10,
+              xPercent: 7,
               ease: "none",
             },
-            0
+            0,
           );
         });
+
+        return () => scroller?.classList.remove("gallery-hpin");
       },
     );
 

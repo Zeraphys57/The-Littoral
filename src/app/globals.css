@@ -241,6 +241,90 @@ select.field-input {
   will-change: transform;
 }
 
+/* Gallery horizontal scroll — a native swipe/snap carousel by default, which
+   carries mobile and reduced motion. FxDriver adds .gallery-hpin on wide,
+   motion-allowed screens, handing the horizontal motion to the pinned GSAP
+   track instead: no clip, no snap so the transform reads cleanly. */
+.gallery-scroller.gallery-hpin {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+/* Cursor as a small warm light — a lantern glow that glides over the page,
+   screen-blended so it adds light (bright in the dusk/night sections, a faint
+   warmth over pale grounds). The Cursor component adds .has-light only on a
+   fine pointer with motion allowed; native cursor hidden except on form
+   controls, which keep their caret. */
+@media (pointer: fine) {
+  body.has-light {
+    cursor: none;
+  }
+  body.has-light input,
+  body.has-light textarea,
+  body.has-light select,
+  body.has-light .field-input,
+  body.has-light [contenteditable="true"] {
+    cursor: auto;
+  }
+}
+.cursor-core,
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.3s ease,
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* the core stays a normal-blended soft spot so the cursor is always visible —
+   even on the bright hero — while the halo is screen-blended to glow in dark */
+.cursor-core {
+  width: 22px;
+  height: 22px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 214, 0.9) 0%,
+    rgba(224, 168, 96, 0.6) 30%,
+    rgba(200, 130, 66, 0) 72%
+  );
+}
+.cursor-halo {
+  width: 130px;
+  height: 130px;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    rgba(240, 194, 132, 0.3) 0%,
+    rgba(240, 194, 132, 0.1) 42%,
+    rgba(240, 194, 132, 0) 70%
+  );
+}
+body.has-light:not(.light-hidden) .cursor-core,
+body.has-light:not(.light-hidden) .cursor-halo {
+  opacity: 1;
+}
+/* the light swells warmly over anything interactive */
+body.has-light:not(.light-hidden).light-flare .cursor-core {
+  width: 32px;
+  height: 32px;
+}
+body.has-light:not(.light-hidden).light-flare .cursor-halo {
+  width: 185px;
+  height: 185px;
+}
+/* a small pulse on press */
+body.has-light:not(.light-hidden).light-press .cursor-halo {
+  width: 96px;
+  height: 96px;
+}
+
+
 /* Micro-interactions — the interaction layer (Premium/Fluid): a small, sure
    lift on hover and a firm settle on press. Transform/shadow only; the
    reduced-motion rule at the foot of the file drops the transitions to

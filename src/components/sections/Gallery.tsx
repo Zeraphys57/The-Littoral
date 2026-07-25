@@ -1,37 +1,34 @@
 import { GalleryStage } from "./GalleryStage";
 
 /**
- * 07 · Gallery — dusk. Six frames, one at a time, the displacement
- * transition between them (§5). Brass glints like lamplight in the
- * painted placeholders until photography lands.
+ * 07 · Gallery — dusk. A pinned horizontal scroll: the section holds while the
+ * frames glide sideways (FxDriver, md+ · no-preference). The label and heading
+ * sit above the track so they stay put through the pin; below md and under
+ * reduced motion the track falls back to a native swipe carousel.
  */
 export function Gallery() {
   return (
     <section
       id="gallery"
       data-tideline="82"
-      className="relative min-h-svh py-[14svh] overflow-hidden"
+      className="relative min-h-svh overflow-hidden py-[14svh]"
       aria-label="Gallery"
     >
-      <div className="px-6 md:px-16 mb-[10svh]">
+      <div className="px-6 md:px-16">
         <p data-reveal-label className="annot ink">
           twilight moments · echoes of the day
         </p>
-      </div>
-
-      <div
-        data-fade
-        className="grid grid-cols-12 gap-x-6 gap-y-10 px-0 md:px-16"
-      >
         <h2
           data-reveal-head
-          className="font-display col-span-12 px-6 md:px-0 text-3xl font-medium text-foam md:col-span-3 md:text-4xl"
+          className="font-display mt-5 font-medium leading-[0.95] tracking-[-0.02em] text-foam text-[clamp(2.25rem,6vw,4rem)]"
         >
-          Seen from here
+          Seen from{" "}
+          <span className="font-serif italic font-normal text-brass">here</span>
         </h2>
-        <div className="col-span-12 md:col-span-9 w-full">
-          <GalleryStage />
-        </div>
+      </div>
+
+      <div className="mt-[7svh]">
+        <GalleryStage />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { GALLERY_FRAMES } from "./frames";
 
 export function GalleryStage() {
   return (
-    <div className="w-full overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] pl-6 md:pl-0 pr-6 md:pr-[15vw]">
+    <div className="gallery-scroller w-full overflow-x-auto snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] pl-6 md:pl-16 pr-6 md:pr-[15vw]">
       <div id="gallery-track" className="flex gap-6 md:gap-12 w-max">
         {GALLERY_FRAMES.map((frame, i) => (
           <div 

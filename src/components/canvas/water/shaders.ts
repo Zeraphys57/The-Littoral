@@ -79,6 +79,8 @@ export const waterFragment = /* glsl */ `
   uniform vec3 uSun;       // world position of the sun; y < 0 = below horizon
   uniform float uTime;
   uniform vec2 uMouse;     // -1..1, very subtle normal tilt
+  uniform vec2 uCursor;    // the cursor's point on the water (world xz)
+  uniform float uCursorT;  // 0..1, fades in while the cursor is over the sea
 
   varying vec3 vWorldPos;
   varying vec3 vNormal;
@@ -101,7 +103,7 @@ export const waterFragment = /* glsl */ `
 
   void main() {
     vec3 N = normalize(vNormal);
-    N.xz += uMouse * 0.015;
+    N.xz += uMouse * 0.032; // the sea leans toward the cursor
     N = normalize(N);
 
     vec3 V = normalize(cameraPosition - vWorldPos);
@@ -120,14 +122,26 @@ export const waterFragment = /* glsl */ `
     // when it stands high, never blown out
     float sunVis = smoothstep(-1.2, 0.8, uSun.y);
     float sunHigh = smoothstep(0.6, 3.2, uSun.y);
-    vec3 L = normalize(uSun - vWorldPos);
+    // the reflected sun slides toward the cursor's point on the water, so the
+    // whole glitter path gathers under the pointer. uCursorT fades this in only
+    // while the cursor is over the sea; otherwise sunAt == uSun (untouched).
+    vec3 sunAt = vec3(
+      mix(uSun.x, uCursor.x, uCursorT * 0.9),
+      uSun.y,
+      mix(uSun.z, uCursor.y, uCursorT * 0.45)
+    );
+    vec3 L = normalize(sunAt - vWorldPos);
     vec3 H = normalize(L + V);
     float spec = pow(max(dot(N, H), 0.0), mix(220.0, 80.0, sunHigh));
     // the low-sun glitter path along the view axis
-    float lane = pow(max(dot(normalize(vec3(uSun.x, 0.0, uSun.z)),
+    float lane = pow(max(dot(normalize(vec3(sunAt.x, 0.0, sunAt.z)),
                              normalize(vec3(vWorldPos.x, 0.0, vWorldPos.z))), 0.0), 8.0);
     float glint = spec * mix(1.1, 0.35, sunHigh) + spec * lane * 0.7 * (1.0 - sunHigh);
     col += uSunColor * min(glint, 0.85) * sunVis;
+
+    // a soft gather of sun-light right where the cursor touches the water
+    float dcur = length(vWorldPos.xz - uCursor);
+    col += uSunColor * exp(-dcur * dcur * 0.012) * uCursorT * 0.16 * sunVis;
 
     // analytic bloom: a broad, soft specular lobe haloes the tight glitter, so
     // the highlight reads as luminous light bleeding into the water — the bloom

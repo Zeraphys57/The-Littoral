@@ -10,7 +10,7 @@ import { Preloader } from "@/components/Preloader";
 import { LightEngine } from "@/components/LightEngine";
 import { TideLineDriver } from "@/components/TideLineDriver";
 import { FxDriver } from "@/components/FxDriver";
-import { CustomCursor } from "@/components/CustomCursor";
+import { Cursor } from "@/components/Cursor";
 
 const cabinet = localFont({
   src: "../fonts/CabinetGrotesk-Variable.woff2",
@@ -152,7 +152,7 @@ export default function RootLayout({
         <FxDriver />
         <LightEngine />
         <Preloader />
-        <CustomCursor />
+        <Cursor />
       </body>
     </html>
   );
