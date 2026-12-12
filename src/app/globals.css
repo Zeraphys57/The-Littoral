@@ -14,13 +14,11 @@
   --color-rope: #9a8f73;
 
   --tracking-wordmark: 0.32em;
-  --tracking-annot: 0.14em;
 }
 
 @theme inline {
   --font-display: var(--font-cabinet), "Arial Narrow", sans-serif;
   --font-body: var(--font-switzer), system-ui, sans-serif;
-  --font-mono: var(--font-space-mono), "Courier New", monospace;
   --font-serif: var(--font-gambetta), Georgia, serif;
 }
 
@@ -88,12 +86,13 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Chart annotation register: Space Mono, small, tracked, rope-coloured */
+/* Chart annotation register: lowercase italic serif, the way a nautical chart
+   names its features — readable at 14px, rope-coloured */
 .annot {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: var(--tracking-annot);
-  text-transform: uppercase;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
   color: var(--color-rope);
 }
 
@@ -129,10 +128,8 @@ h3.font-display {
 /* Labels that ride the tide-line mask it like labels on a real chart —
    a faint day-lit pane keeps them legible over whatever passes beneath. */
 .line-label {
-  background: rgba(232, 205, 190, 0.55);
-  background: color-mix(in srgb, var(--day-sky) 55%, transparent);
-  -webkit-backdrop-filter: blur(5px);
-  backdrop-filter: blur(5px);
+  background: rgba(232, 205, 190, 0.85);
+  background: color-mix(in srgb, var(--day-sky) 85%, transparent);
   padding: 0.15rem 0.5rem;
   margin: -0.15rem -0.5rem;
   border-radius: 1px;
@@ -178,8 +175,8 @@ h3.font-display {
   background-color: #0f2934;
   background-color: color-mix(in srgb, var(--color-abyss) 65%, var(--color-tide));
   color: var(--color-oyster);
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
   padding: 0.7rem 0.85rem;
   width: 100%;

@@ -53,15 +53,6 @@ const gambetta = localFont({
   display: "swap",
 });
 
-const spaceMono = localFont({
-  src: [
-    { path: "../fonts/SpaceMono-Regular.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/SpaceMono-Bold.woff2", weight: "700", style: "normal" },
-  ],
-  variable: "--font-space-mono",
-  display: "swap",
-});
-
 const DESCRIPTION =
   "A house on the edge of the tide. Twelve rooms on a headland above Ondine Bay, a kitchen that cooks over coals, and no schedule but the tide and the light.";
 
@@ -136,7 +127,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-AU"
-      className={`${cabinet.variable} ${switzer.variable} ${gambetta.variable} ${spaceMono.variable}`}
+      className={`${cabinet.variable} ${switzer.variable} ${gambetta.variable}`}
     >
       <body>
         <script

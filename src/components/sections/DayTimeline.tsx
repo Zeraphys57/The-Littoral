@@ -1,6 +1,6 @@
 /**
  * 06 · The Day — golden hour tipping to dusk. A genuine sequence, so a timed
- * list is the honest structure (§5). Times in Space Mono; two of them belong
+ * list is the honest structure (§5). Times in tabular figures; two of them belong
  * to the tide and the dark, not the clock — that's the point of the place.
  */
 

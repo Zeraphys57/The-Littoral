@@ -15,15 +15,11 @@ export function Gallery() {
       aria-label="Gallery"
     >
       <div className="px-6 md:px-16">
-        <p data-reveal-label className="annot ink">
-          twilight moments · echoes of the day
-        </p>
         <h2
           data-reveal-head
-          className="font-display mt-5 font-medium leading-[0.95] tracking-[-0.02em] text-foam text-[clamp(2.25rem,6vw,4rem)]"
+          className="font-display font-medium leading-[0.95] tracking-[-0.02em] text-foam text-[clamp(2.25rem,6vw,4rem)]"
         >
-          Seen from{" "}
-          <span className="font-serif italic font-normal text-brass">here</span>
+          Seen from here
         </h2>
       </div>
 

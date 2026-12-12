@@ -24,7 +24,6 @@ export function Reserve() {
       aria-label="Reserve"
     >
       <Stars />
-      <p data-reveal-label className="annot ink">under the stars · secure your stay</p>
 
       <div
         data-fade

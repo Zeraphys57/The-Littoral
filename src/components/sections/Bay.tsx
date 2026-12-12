@@ -12,7 +12,6 @@ export function Bay() {
       className="relative min-h-svh px-6 py-[14svh] md:px-16"
       aria-label="The bay"
     >
-      <p data-reveal-label className="annot ink">sunlit bay · clear waters</p>
 
       <div className="mt-[6svh] grid grid-cols-12 items-start gap-x-6">
         <div

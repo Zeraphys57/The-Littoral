@@ -3,10 +3,10 @@
  * deliberately a little irregular — with nested isobaths, spot soundings,
  * the house marked in brass on the headland, and the pools in the drying
  * zone. Paths carry pathLength={1} so M4 can draw them on with a single
- * stroke-dash tween. Labels are Space Mono, as on the real sheet.
+ * stroke-dash tween. Labels are italic serif, as on a real hydrographic sheet.
  */
 
-const mono = "var(--font-space-mono), monospace";
+const chartFace = "var(--font-gambetta), Georgia, serif";
 const rope = "var(--color-rope)";
 
 export function BayChart() {
@@ -72,7 +72,7 @@ export function BayChart() {
         />
 
         {/* depth labels on their lines */}
-        <g style={{ fontFamily: mono, fontSize: 10 }} fill={rope}>
+        <g style={{ fontFamily: chartFace, fontStyle: "italic", fontSize: 10 }} fill={rope}>
           <text x="118" y="152" fillOpacity="0.7">2</text>
           <text x="100" y="200" fillOpacity="0.6">5</text>
           <text x="84" y="252" fillOpacity="0.5">9</text>
@@ -80,7 +80,7 @@ export function BayChart() {
         </g>
 
         {/* spot soundings */}
-        <g style={{ fontFamily: mono, fontSize: 10 }} fill={rope} fillOpacity="0.55">
+        <g style={{ fontFamily: chartFace, fontStyle: "italic", fontSize: 10 }} fill={rope} fillOpacity="0.55">
           <text x="152" y="248">3·4</text>
           <text x="238" y="330">6·1</text>
           <text x="330" y="452">9·8</text>
@@ -107,7 +107,7 @@ export function BayChart() {
           <ellipse cx="273" cy="328" rx="4" ry="2.5" transform="rotate(12 273 328)" />
         </g>
         <text x="240" y="356" textAnchor="end"
-          style={{ fontFamily: mono, fontSize: 10 }} fill={rope} fillOpacity="0.75">
+          style={{ fontFamily: chartFace, fontStyle: "italic", fontSize: 10 }} fill={rope} fillOpacity="0.75">
           the pools — bare at low water
         </text>
 
@@ -121,7 +121,7 @@ export function BayChart() {
         <path d="M 466 322 L 442 300" stroke="var(--color-brass)"
           strokeOpacity="0.6" strokeWidth="1" />
         <text x="438" y="294" textAnchor="end"
-          style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: 1.5 }}
+          style={{ fontFamily: chartFace, fontStyle: "italic", fontSize: 10.5, letterSpacing: 1.5 }}
           fill="var(--color-brass)">
           THE LITTORAL — 12 ROOMS
         </text>
@@ -131,11 +131,11 @@ export function BayChart() {
           <path d="M 60 54 V 30" strokeWidth="1" />
           <path d="M 55 37 L 60 28 L 65 37" fill="none" strokeWidth="1" />
         </g>
-        <text x="72" y="42" style={{ fontFamily: mono, fontSize: 10 }}
+        <text x="72" y="42" style={{ fontFamily: chartFace, fontStyle: "italic", fontSize: 10 }}
           fill={rope} fillOpacity="0.6">N</text>
 
         {/* title block */}
-        <g style={{ fontFamily: mono }} fill={rope}>
+        <g style={{ fontFamily: chartFace, fontStyle: "italic" }} fill={rope}>
           <text x="36" y="466" style={{ fontSize: 12, letterSpacing: 3 }}>
             ONDINE BAY
           </text>

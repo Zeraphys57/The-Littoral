@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "@/lib/motion";
 
 /**
  * First light (§5). A horizon hairline draws across at the tide-line height,
- * a Space Mono counter climbs to 100 with a tide reading, the wordmark
+ * a counter climbs to 100 with a tide reading, the wordmark
  * resolves, then the whole veil lifts — leaving the real horizon exactly
  * where the drawn one was. ~1.8 s total; instant under reduced motion.
  */
